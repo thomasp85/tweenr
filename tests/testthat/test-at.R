@@ -31,3 +31,13 @@ test_that('tween_at works with vectors', {
   expect_equal(tween, c(6,7))
   expect_error(tween_at(df1$x, df2$col))
 })
+
+test_that('tween_at uses the exact Unix epoch for dates and datetimes', {
+  dates <- as.Date(c('1969-12-31', '1970-01-02'))
+  expect_identical(tween_at(dates[1], dates[2], 0.5, 'linear'), as.Date('1970-01-01'))
+
+  tz <- 'America/New_York'
+  datetimes <- as.POSIXct(c(-1, 1), origin = '1970-01-01', tz = tz)
+  midpoint <- tween_at(datetimes[1], datetimes[2], 0.5, 'linear')
+  expect_identical(midpoint, as.POSIXct(0, origin = '1970-01-01', tz = tz))
+})

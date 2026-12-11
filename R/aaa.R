@@ -1,5 +1,5 @@
-BASEDATE <- Sys.Date() - as.numeric(Sys.Date())
-BASEDATETIME <- Sys.time() - as.numeric(Sys.time())
+BASEDATE <- as.Date('1970-01-01')
+BASEDATETIME <- as.POSIXct(0, origin = BASEDATE, tz = 'UTC')
 
 validEase <- c(
   "linear",
