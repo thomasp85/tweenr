@@ -249,7 +249,7 @@ close_state <- function(.data, ease, nframes, exit) {
   } else {
     data
   }
-  if (is.null(data$.id)) {
+  if (is.null(data[['.id']])) {
     data$.id <- seq_len(nrow(data))
   }
   data
@@ -262,7 +262,7 @@ close_state <- function(.data, ease, nframes, exit) {
   } else {
     data
   }
-  if (is.null(data$.id)) {
+  if (is.null(data[['.id']])) {
     data$.id <- seq_len(nrow(data))
   }
   data
@@ -275,8 +275,8 @@ close_state <- function(.data, ease, nframes, exit) {
   frames <- if (!is.null(nframes_before)) {
     prior <- prior[prior$.frame != nframes_before, , drop = FALSE]
     new_tween$.frame <- new_tween$.frame + nframes_before - 1
-    if (is.character(prior$.id)) new_tween$.id <- as.character(new_tween$.id)
-    else if (is.character(new_tween$.id)) prior$.id <- as.character(prior$.id)
+    if (is.character(prior[['.id']])) new_tween$.id <- as.character(new_tween$.id)
+    else if (is.character(new_tween$.id)) prior$.id <- as.character(prior[['.id']])
     vec_rbind(prior, new_tween)
   } else {
     nframes_before <- 1
@@ -294,8 +294,8 @@ close_state <- function(.data, ease, nframes, exit) {
   frames <- if ('.frame' %in% names(later)) {
     later <- later[later$.frame != 1, , drop = FALSE]
     later$.frame <- later$.frame + max(new_tween$.frame)
-    if (is.character(later$.id)) new_tween$.id <- as.character(new_tween$.id)
-    else if (is.character(new_tween$.id)) later$.id <- as.character(later$.id)
+    if (is.character(later[['.id']])) new_tween$.id <- as.character(new_tween$.id)
+    else if (is.character(new_tween$.id)) later$.id <- as.character(later[['.id']])
     vec_rbind(new_tween, later)
   } else {
     new_tween
@@ -321,8 +321,11 @@ find_max_id <- function(data, new) {
 #' @export
 .max_id <- function(data) {
   max_id <- attr(data, 'max_id')
-  if (is.null(max_id) && nrow(data) > 0 && !is.null(data$.id)) max_id <- max(data$.id)
-  else max_id <- nrow(data)
+  if (is.null(max_id) && nrow(data) > 0 && !is.null(data[['.id']])) {
+    max_id <- max(data[['.id']])
+  } else {
+    max_id <- nrow(data)
+  }
   max_id
 }
 #' Fill in missing rows using enter and exit functions
@@ -398,7 +401,7 @@ find_max_id <- function(data, new) {
 #' @rdname dot-get_last_frame
 #' @export
 .has_frames <- function(data) {
-  !is.null(attr(data, 'nframes')) || !is.null(data$.frame)
+  !is.null(attr(data, 'nframes')) || !is.null(data[['.frame']])
 }
 simple_state <- function(n, ease) {
   data.frame(state = c(0L, 1L), nframes = c(n - 1L, 0L), ease = c(ease, 'constant'), stringsAsFactors = FALSE)

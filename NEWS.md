@@ -1,5 +1,8 @@
 # tweenr (development version)
 
+* Look up optional `.id` and `.frame` columns by exact name. This avoids
+  partial matches in data frames and missing-column warnings in tibbles.
+
 # tweenr 2.0.3
 
 * Fix coercion bug from the switch to vctrs
