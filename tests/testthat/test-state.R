@@ -35,3 +35,14 @@ test_that("enter/exit works", {
   expect_equal(tween$col[8], '#BB1909')
   expect_equal(tween$x[8], 0.5)
 })
+
+test_that("tween_state uses exact names for optional metadata", {
+  from <- data.frame(x = c(1, 3), .id_note = c('a', 'b'), .frame_note = c(9, 10))
+  to <- transform(from, x = c(2, 4))
+
+  expect_warning(tween <- tween_state(from, to, 'linear', 3), NA)
+  expect_equal(tween$.frame, rep(1:3, each = 2))
+  expect_equal(tween$.id, rep(1:2, 3))
+  expect_equal(tween$.id_note, rep(from$.id_note, 3))
+  expect_equal(tween$.frame_note, rep(from$.frame_note, 3))
+})
