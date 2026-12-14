@@ -1,5 +1,8 @@
 # tweenr (development version)
 
+* Preserve record vectors in event and component tweens, including `ggraph`
+  edge caps used by `gganimate::transition_events()`.
+
 # tweenr 2.0.3
 
 * Fix coercion bug from the switch to vctrs
