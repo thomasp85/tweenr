@@ -38,3 +38,17 @@ test_that("weird input gets handled", {
   tween <- tween_events(df[integer(), ], 'linear', 10, x)
   expect_equal(nrow(tween), 0)
 })
+
+test_that("tween_events preserves record vectors", {
+  cap <- vctrs::new_rcrd(
+    list(width = c(1, NA_real_), height = c(2, NA_real_)),
+    unit = 'mm',
+    class = 'tween_test_cap'
+  )
+  events <- data.frame(start = 1:2, end = 3:4)
+  events$cap <- cap
+
+  tween <- tween_events(events, 'linear', 4, start, end)
+
+  expect_identical(tween$cap, cap[c(1, 1, 2, 1, 2, 2)])
+})

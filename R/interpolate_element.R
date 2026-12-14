@@ -21,7 +21,13 @@ interpolate_colour_element <- function(data, group, frame, ease) {
 }
 
 interpolate_constant_element <- function(data, group, frame, ease) {
-  constant_element_interpolator(as.character(data), as.integer(group), as.integer(frame), as.character(ease))
+  is_record <- inherits(data, 'vctrs_rcrd')
+  values <- if (is_record) seq_along(data) else data
+  result <- constant_element_interpolator(as.character(values), as.integer(group), as.integer(frame), as.character(ease))
+  if (is_record) {
+    result[['data']] <- vctrs::vec_slice(data, as.integer(result[['data']]))
+  }
+  result
 }
 
 interpolate_character_element <- interpolate_constant_element
